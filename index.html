@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security Scan</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050505;color:#00ff66;
+ font-family:monospace;height:100vh;
+ display:flex;align-items:center;justify-content:center;
+}
+.box{
+ width:92%;max-width:500px;padding:25px;
+ border:1px solid #00ff66;border-radius:12px;
+ box-shadow:0 0 25px #00ff6644;
+}
+h1{color:#ff2222;text-align:center}
+#status{text-align:center;font-size:18px;margin:25px 0}
+.bar{height:18px;border:1px solid #00ff66;border-radius:10px;overflow:hidden}
+#fill{height:100%;width:0;background:#00ff66}
+#percent{text-align:center;margin-top:10px}
+.alert{
+ display:none;color:#ff3333;border:1px solid #ff3333;
+ padding:12px;margin-top:20px;text-align:center;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h1>⚠ SYSTEM SECURITY SCAN</h1>
+<div id="status">Initializing security scan...</div>
+
+<div class="bar"><div id="fill"></div></div>
+<div id="percent">0%</div>
+
+<div class="alert" id="alert">
+⚠ SECURITY CHECK IN PROGRESS
+</div>
+</div>
+
+<script>
+let p=0;
+
+function beep(){
+  try{
+    const a=new AudioContext();
+    const o=a.createOscillator();
+    const g=a.createGain();
+    o.connect(g);g.connect(a.destination);
+    o.frequency.value=700;
+    g.gain.value=.08;
+    o.start();
+    o.stop(a.currentTime+.12);
+  }catch(e){}
+}
+
+let scan=setInterval(()=>{
+  p++;
+  document.getElementById("fill").style.width=p+"%";
+  document.getElementById("percent").innerText=p+"%";
+
+  if(p==20){
+    document.getElementById("status").innerText="Checking system files...";
+    beep();
+  }
+  if(p==50){
+    document.getElementById("status").innerText="Analyzing device security...";
+    document.getElementById("alert").style.display="block";
+    beep();
+  }
+  if(p==75){
+    document.getElementById("status").innerText="Running final security check...";
+    beep();
+  }
+  if(p>=100){
+    clearInterval(scan);
+    document.getElementById("status").innerText="Security scan complete.";
+    document.getElementById("alert").style.display="none";
+    beep();
+  }
+},100);
+</script>
+</body>
+  </html>
